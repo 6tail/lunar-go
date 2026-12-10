@@ -34,10 +34,6 @@ func NewSolar(year int, month int, day int, hour int, minute int, second int) *S
 		if day > 4 && day < 15 {
 			panic(fmt.Sprintf("wrong solar year %v month %v day %v", year, month, day))
 		}
-	} else {
-		if day > SolarUtil.GetDaysOfMonth(year, month) {
-			panic(fmt.Sprintf("wrong solar year %v month %v day %v", year, month, day))
-		}
 	}
 	if hour < 0 || hour > 23 {
 		panic(fmt.Sprintf("wrong hour %v", hour))
@@ -47,6 +43,11 @@ func NewSolar(year int, month int, day int, hour int, minute int, second int) *S
 	}
 	if second < 0 || second > 59 {
 		panic(fmt.Sprintf("wrong second %v", second))
+	}
+	if 1582 != year || 10 != month {
+		if day > SolarUtil.GetDaysOfMonth(year, month) {
+			panic(fmt.Sprintf("wrong solar year %v month %v day %v", year, month, day))
+		}
 	}
 	solar := new(Solar)
 	solar.year = year

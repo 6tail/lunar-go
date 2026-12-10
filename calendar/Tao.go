@@ -150,7 +150,7 @@ func (t *Tao) ToString() string {
 }
 
 func (t *Tao) ToFullString() string {
-	return fmt.Sprintf("道歷%s年，天運%s年，%s月，%s日。%s月%s日，%s時。", t.GetYearInChinese(), t.lunar.GetYearInGanZhi(), t.lunar.GetMonthInGanZhi(), t.lunar.GetDayInGanZhi(), t.GetMonthInChinese(), t.GetDayInChinese(), t.lunar.GetTimeZhi())
+	return fmt.Sprintf("道曆%s年，天運%s年，%s月，%s日。%s月%s日，%s時。", t.GetYearInChinese(), t.lunar.GetYearInGanZhi(), t.lunar.GetMonthInGanZhi(), t.lunar.GetDayInGanZhi(), t.GetMonthInChinese(), t.GetDayInChinese(), t.lunar.GetTimeZhi())
 }
 
 func (t *Tao) String() string {

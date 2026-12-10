@@ -13,7 +13,7 @@ func TestTao1(t *testing.T) {
 		t.Errorf("excepted: %v, got: %v", excepted, got)
 	}
 
-	excepted = "道歷四七一八年，天運辛丑年，己亥月，癸酉日。十月十七日，酉時。"
+	excepted = "道曆四七一八年，天運辛丑年，己亥月，癸酉日。十月十七日，酉時。"
 	got = tao.ToFullString()
 	if excepted != got {
 		t.Errorf("excepted: %v, got: %v", excepted, got)
