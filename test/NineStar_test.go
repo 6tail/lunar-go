@@ -31,3 +31,19 @@ func TestNineStar3(t *testing.T) {
 		t.Errorf("excepted: %v, got: %v", excepted, got)
 	}
 }
+
+func TestNineStarAfterDongZhi(t *testing.T) {
+	cases := [][]interface{}{
+		{2024, 12, 20, 0, "九紫火隐元"},
+		{2024, 12, 21, 0, "四绿木天权"},
+		{2024, 12, 23, 0, "一白水天枢"},
+		{2024, 12, 23, 2, "二黑土天璇"},
+		{2025, 1, 1, 0, "一白水天枢"},
+	}
+	for _, c := range cases {
+		got := calendar.NewSolar(c[0].(int), c[1].(int), c[2].(int), c[3].(int), 0, 0).GetLunar().GetTime().GetNineStar().String()
+		if c[4].(string) != got {
+			t.Errorf("%v-%v-%v %v时: excepted: %v, got: %v", c[0], c[1], c[2], c[3], c[4], got)
+		}
+	}
+}

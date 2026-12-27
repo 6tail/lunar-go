@@ -109,7 +109,7 @@ func NewSolarFromJulianDay(julianDay float64) *Solar {
 	}
 	if hour > 23 {
 		hour -= 24
-		day += 1
+		return NewSolar(year, month, day, hour, minute, second).NextDay(1)
 	}
 
 	return NewSolar(year, month, day, hour, minute, second)
@@ -539,11 +539,17 @@ func (solar *Solar) GetSalaryRate() int {
 	if solar.month == 5 && solar.day == 1 {
 		return 3
 	}
+	if solar.year >= 2025 && solar.month == 5 && solar.day == 2 {
+		return 3
+	}
 	// 国庆
 	if solar.month == 10 && solar.day >= 1 && solar.day <= 3 {
 		return 3
 	}
 	lunar := solar.GetLunar()
+	if solar.year >= 2025 && (lunar.GetMonth() == 12 || lunar.GetMonth() == -12) && lunar.GetDay() >= 29 && lunar.GetYear() != lunar.Next(1).GetYear() {
+		return 3
+	}
 	// 春节
 	if lunar.GetMonth() == 1 && lunar.GetDay() >= 1 && lunar.GetDay() <= 3 {
 		return 3

@@ -200,3 +200,23 @@ func TestSolar22(t *testing.T) {
 		t.Errorf("excepted: %v, got: %v", excepted, got)
 	}
 }
+
+func TestSolar23(t *testing.T) {
+	cases := [][]int{
+		{2025, 1, 28, 3},
+		{2026, 2, 16, 3},
+		{2025, 5, 2, 3},
+		{2026, 5, 2, 3},
+		{2026, 2, 15, 2},
+		{2026, 2, 20, 2},
+		{2026, 5, 3, 2},
+		{2024, 2, 9, 1},
+		{2024, 5, 2, 2},
+	}
+	for _, c := range cases {
+		got := calendar.NewSolarFromYmd(c[0], c[1], c[2]).GetSalaryRate()
+		if got != c[3] {
+			t.Errorf("%v-%v-%v: excepted: %v, got: %v", c[0], c[1], c[2], c[3], got)
+		}
+	}
+}

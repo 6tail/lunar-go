@@ -149,3 +149,17 @@ func TestYun6(t *testing.T) {
 		t.Errorf("excepted: %v, got: %v", excepted, got)
 	}
 }
+
+func TestYun7(t *testing.T) {
+	solar := calendar.NewSolar(2018, 6, 11, 9, 30, 0)
+	daYun := solar.GetLunar().GetEightChar().GetYunBySect(0, 2).GetDaYun()
+	cases := [][]string{
+		{"", "", ""},
+		{"丁巳", "甲寅", "子丑"},
+	}
+	for i, c := range cases {
+		if daYun[i].GetGanZhi() != c[0] || daYun[i].GetXun() != c[1] || daYun[i].GetXunKong() != c[2] {
+			t.Errorf("daYun[%d]: expected %v, got %v %v %v", i, c, daYun[i].GetGanZhi(), daYun[i].GetXun(), daYun[i].GetXunKong())
+		}
+	}
+}
