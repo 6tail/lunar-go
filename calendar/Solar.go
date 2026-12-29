@@ -185,15 +185,23 @@ func ListSolarFromBaZiBySectAndBaseYear(yearGanZhi string, monthGanZhi string, d
 					}
 					// 验证一下
 					solar := NewSolar(solarTime.GetYear(), solarTime.GetMonth(), solarTime.GetDay(), hour, mi, s)
-					if d == 30 {
-						solar = solar.NextHour(-1)
-					}
 					lunar := solar.GetLunar()
 					dgz := lunar.GetDayInGanZhiExact()
 					if 2 == sect {
 						dgz = lunar.GetDayInGanZhiExact2()
 					}
-					if strings.Compare(lunar.GetYearInGanZhiExact(), yearGanZhi) == 0 && strings.Compare(lunar.GetMonthInGanZhiExact(), monthGanZhi) == 0 && strings.Compare(dgz, dayGanZhi) == 0 && strings.Compare(lunar.GetTimeInGanZhi(), timeGanZhi) == 0 {
+					matched := strings.Compare(lunar.GetYearInGanZhiExact(), yearGanZhi) == 0 && strings.Compare(lunar.GetMonthInGanZhiExact(), monthGanZhi) == 0 && strings.Compare(dgz, dayGanZhi) == 0 && strings.Compare(lunar.GetTimeInGanZhi(), timeGanZhi) == 0
+					if !matched && d >= 29 {
+						// 下一节令当天(两节令相隔29至32天)，整点可能已过节令，往前推1小时再验证
+						solar = solar.NextHour(-1)
+						lunar = solar.GetLunar()
+						dgz = lunar.GetDayInGanZhiExact()
+						if 2 == sect {
+							dgz = lunar.GetDayInGanZhiExact2()
+						}
+						matched = strings.Compare(lunar.GetYearInGanZhiExact(), yearGanZhi) == 0 && strings.Compare(lunar.GetMonthInGanZhiExact(), monthGanZhi) == 0 && strings.Compare(dgz, dayGanZhi) == 0 && strings.Compare(lunar.GetTimeInGanZhi(), timeGanZhi) == 0
+					}
+					if matched {
 						l.PushBack(solar)
 					}
 				}

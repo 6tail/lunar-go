@@ -59,3 +59,10 @@
 2. 修复：DaYun.getXun和getXunKong首项报错的问题。
 3. 修复：冬至后LunarTime.getNineStar顺逆错误。
 4. 修复：Solar.fromJulianDay小时进位时日期计算错误的问题。
+
+## [1.5.0] - 2026-12-29
+1. 修复：SolarMonth.getWeeks月末跨月周归属错误的问题。
+2. 修复：SolarWeek.getIndex在1582年10月周序号计算错误的问题。
+3. 修复：SolarWeek.next按月推移时月末计算错误的问题。
+4. 修复：SolarWeek.GetDaysInMonth类型断言及next方法变量遮蔽错误的问题。
+5. 修复：Solar.fromBaZi遗漏下一节令当天交节前时辰的问题。

@@ -285,3 +285,31 @@ func TestEightChar20(t *testing.T) {
 	}
 
 }
+
+func TestEightChar21(t *testing.T) {
+	convert := func(ganZhi string, sect int) []string {
+		parts := strings.Split(ganZhi, " ")
+		l := calendar.ListSolarFromBaZiBySectAndBaseYear(parts[0], parts[1], parts[2], parts[3], sect, 2000)
+		var result []string
+		for i := l.Front(); i != nil; i = i.Next() {
+			result = append(result, i.Value.(*calendar.Solar).ToYmdHms())
+		}
+		return result
+	}
+	cases := []struct {
+		ganZhi   string
+		sect     int
+		expected string
+	}{
+		{"乙未 戊寅 辛巳 戊子", 2, "2015-03-06 00:00:00"},
+		{"乙未 庚辰 壬午 壬寅", 1, "2015-05-06 03:00:00"},
+		{"乙未 庚辰 壬午 壬寅", 2, "2015-05-06 03:00:00"},
+		{"乙未 辛巳 壬午 壬寅", 2, "2015-05-06 04:00:00"},
+	}
+	for _, c := range cases {
+		got := convert(c.ganZhi, c.sect)
+		if len(got) != 1 || got[0] != c.expected {
+			t.Errorf("%s sect=%d expected [%s], got %v", c.ganZhi, c.sect, c.expected, got)
+		}
+	}
+}

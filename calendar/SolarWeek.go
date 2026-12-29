@@ -50,7 +50,11 @@ func (solarWeek *SolarWeek) GetIndex() int {
 	if offset < 0 {
 		offset += 7
 	}
-	return int(math.Ceil(float64(solarWeek.day+offset) / 7))
+	day := solarWeek.day
+	if 1582 == solarWeek.year && 10 == solarWeek.month && day >= 15 {
+		day -= 10
+	}
+	return int(math.Ceil(float64(day+offset) / 7))
 }
 
 func (solarWeek *SolarWeek) GetIndexInYear() int {
@@ -95,7 +99,7 @@ func (solarWeek *SolarWeek) GetDaysInMonth() *list.List {
 	days := solarWeek.GetDays()
 	l := list.New()
 	for i := days.Front(); i != nil; i = i.Next() {
-		day := i.Value.(Solar)
+		day := i.Value.(*Solar)
 		if solarWeek.month == day.month {
 			l.PushBack(day)
 		}
@@ -130,7 +134,7 @@ func (solarWeek *SolarWeek) Next(weeks int, separateMonth bool) *SolarWeek {
 			} else {
 				c = c.NextDay(-7)
 			}
-			week := NewSolarWeekFromYmd(c.GetYear(), c.GetMonth(), c.GetDay(), solarWeek.start)
+			week = NewSolarWeekFromYmd(c.GetYear(), c.GetMonth(), c.GetDay(), solarWeek.start)
 			weekMonth := week.GetMonth()
 			if month != weekMonth {
 				index := week.GetIndex()
@@ -149,7 +153,8 @@ func (solarWeek *SolarWeek) Next(weeks int, separateMonth bool) *SolarWeek {
 						week = NewSolarWeekFromYmd(lastDay.year, lastDay.month, lastDay.day, solarWeek.start)
 						weekMonth = week.month
 					} else {
-						c = NewSolarFromYmd(week.GetYear(), week.GetMonth(), SolarUtil.GetDaysOfMonth(week.year, week.month))
+						days := SolarUtil.GetDaysOfMonth(week.year, week.month)
+						c = NewSolarFromYmd(week.GetYear(), week.GetMonth(), 1).NextDay(days - 1)
 						week = NewSolarWeekFromYmd(c.GetYear(), c.GetMonth(), c.GetDay(), solarWeek.start)
 					}
 				}

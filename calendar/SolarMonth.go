@@ -50,13 +50,9 @@ func (solarMonth *SolarMonth) GetDays() *list.List {
 func (solarMonth *SolarMonth) GetWeeks(start int) *list.List {
 	l := list.New()
 	week := NewSolarWeekFromYmd(solarMonth.year, solarMonth.month, 1, start)
-	for {
+	for week.GetYear() == solarMonth.year && week.GetMonth() == solarMonth.month {
 		l.PushBack(week)
-		week = week.Next(1, false)
-		firstDay := week.GetFirstDay()
-		if firstDay.GetYear() > solarMonth.year || firstDay.GetMonth() > solarMonth.month {
-			break
-		}
+		week = week.Next(1, true)
 	}
 	return l
 }

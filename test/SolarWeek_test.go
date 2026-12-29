@@ -233,3 +233,32 @@ func TestSolarWeek24(t *testing.T) {
 		t.Errorf("excepted: %v, got: %v", excepted, got)
 	}
 }
+
+func TestSolarWeek25(t *testing.T) {
+	weeks := calendar.NewSolarMonthFromYm(2022, 7).GetWeeks(0)
+	last := weeks.Back().Value.(*calendar.SolarWeek)
+	if last.String() != "2022.7.6" {
+		t.Errorf("excepted: %v, got: %v", "2022.7.6", last.String())
+	}
+	daysInMonth := last.GetDaysInMonth()
+	if daysInMonth.Len() != 1 || daysInMonth.Front().Value.(*calendar.Solar).ToYmd() != "2022-07-31" {
+		t.Errorf("wrong days in month")
+	}
+	allDays := last.GetDays()
+	if allDays.Back().Value.(*calendar.Solar).ToYmd() != "2022-08-06" {
+		t.Errorf("wrong last day")
+	}
+}
+
+func TestSolarWeek26(t *testing.T) {
+	for start := 0; start < 7; start++ {
+		last := calendar.NewSolarWeekFromYmd(1582, 10, 31, start)
+		if SolarUtil.GetWeeksOfMonth(1582, 10, start) != last.GetIndex() {
+			t.Errorf("wrong index: %v", last.GetIndex())
+		}
+		prev := calendar.NewSolarWeekFromYmd(1582, 11, 1, start).Next(-1, true)
+		if prev.String() != last.String() {
+			t.Errorf("excepted: %v, got: %v", last.String(), prev.String())
+		}
+	}
+}
