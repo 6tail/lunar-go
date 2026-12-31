@@ -520,32 +520,26 @@ func convertJieQi(name string) string {
 	return jq
 }
 
-func (lunar *Lunar) GetJie() string {
-	jie := ""
-	j := len(JIE_QI_IN_USE)
-	for i := 0; i < j; i += 2 {
+// JIE_QI_IN_USE 中偶数下标为节、奇数下标为气。用原始键取交节时刻，再转换名称。
+func (lunar *Lunar) currentJieQi(start, step int) (string, *Solar) {
+	for i := start; i < len(JIE_QI_IN_USE); i += step {
 		key := JIE_QI_IN_USE[i]
 		d := lunar.jieQi[key]
 		if d.year == lunar.solar.year && d.month == lunar.solar.month && d.day == lunar.solar.day {
-			jie = key
-			break
+			return convertJieQi(key), d
 		}
 	}
-	return convertJieQi(jie)
+	return "", nil
+}
+
+func (lunar *Lunar) GetJie() string {
+	name, _ := lunar.currentJieQi(0, 2)
+	return name
 }
 
 func (lunar *Lunar) GetQi() string {
-	qi := ""
-	j := len(JIE_QI_IN_USE)
-	for i := 1; i < j; i += 2 {
-		key := JIE_QI_IN_USE[i]
-		d := lunar.jieQi[key]
-		if d.year == lunar.solar.year && d.month == lunar.solar.month && d.day == lunar.solar.day {
-			qi = key
-			break
-		}
-	}
-	return convertJieQi(qi)
+	name, _ := lunar.currentJieQi(1, 2)
+	return name
 }
 
 func (lunar *Lunar) GetWeek() int {
@@ -1492,42 +1486,33 @@ func (lunar *Lunar) getNearJieQi(forward bool, conditions []string, wholeDay boo
 
 // GetJieQi 获取节气名称，如果无节气，返回空字符串
 func (lunar *Lunar) GetJieQi() string {
-	name := ""
-	jieQi := lunar.GetJieQiTable()
-	for i := lunar.GetJieQiList().Front(); i != nil; i = i.Next() {
-		jq := i.Value.(string)
-		d := jieQi[jq]
-		if d.GetYear() == lunar.solar.GetYear() && d.GetMonth() == lunar.solar.GetMonth() && d.GetDay() == lunar.solar.GetDay() {
-			name = jq
-			break
-		}
-	}
-	return convertJieQi(name)
+	name, _ := lunar.currentJieQi(0, 1)
+	return name
 }
 
 // GetCurrentJieQi 获取当天节气对象，如果无节气，返回nil
 func (lunar *Lunar) GetCurrentJieQi() *JieQi {
-	name := lunar.GetJieQi()
-	if len(name) > 0 {
-		return NewJieQi(name, lunar.solar)
+	name, solar := lunar.currentJieQi(0, 1)
+	if solar != nil {
+		return NewJieQi(name, solar)
 	}
 	return nil
 }
 
 // GetCurrentJie 获取当天节令对象，如果无节令，返回nil
 func (lunar *Lunar) GetCurrentJie() *JieQi {
-	name := lunar.GetJie()
-	if len(name) > 0 {
-		return NewJieQi(name, lunar.solar)
+	name, solar := lunar.currentJieQi(0, 2)
+	if solar != nil {
+		return NewJieQi(name, solar)
 	}
 	return nil
 }
 
 // GetCurrentQi 获取当天气令对象，如果无气令，返回nil
 func (lunar *Lunar) GetCurrentQi() *JieQi {
-	name := lunar.GetQi()
-	if len(name) > 0 {
-		return NewJieQi(name, lunar.solar)
+	name, solar := lunar.currentJieQi(1, 2)
+	if solar != nil {
+		return NewJieQi(name, solar)
 	}
 	return nil
 }
